@@ -1,0 +1,42 @@
+name: dela.bg VAS
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Колко минути да работи"
+        default: "320"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dela-vas
+  cancel-in-progress: false
+
+jobs:
+  dela:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install -q requests beautifulsoup4
+      - name: Run
+        env:
+          PAUSE: "1.0"
+          NO_FILL: "1"
+          MAX_MINUTES: ${{ github.event.inputs.minutes || '320' }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          git config user.name "archive-bot"
+          git config user.email "archive-bot@users.noreply.github.com"
+          python dela.py
