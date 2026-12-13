@@ -325,7 +325,13 @@ def run_task(task):
                     return False
                 html = get(list_url(task["court_id"], year, dtp, ST["page"]))
                 if html is None:
-                    return False
+                    if STOP:
+                        return False
+                    # 503 от търсачката на dela.bg: не спира пускането, а чака и пробва пак
+                    # (след FAIL_LIMIT поредни get() сам прави пауза 2/10 мин)
+                    log("  търсачката не отговори - пауза 60 сек и пак")
+                    time.sleep(60)
+                    continue
                 rows = parse_list(html)
                 new = [r for r in rows if r["guid"] not in store.done
                        and (to_date(r["act_date"]) or before) < before]
