@@ -1,7 +1,9 @@
 {
- "task": 0,
- "year_i": 4,
- "type_i": 0,
- "page": 1,
- "done_tasks": []
+ "task": 1,
+ "year_i": 0,
+ "type_i": 1,
+ "page": 10,
+ "done_tasks": [
+  "adms_sliven"
+ ]
 }
