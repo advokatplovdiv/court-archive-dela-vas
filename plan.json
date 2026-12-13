@@ -3,6 +3,5 @@
  {"court": "adms_vratsa", "court_id": 6, "case_years": [2022, 2021, 2020], "doc_types": ["1", "2"], "before": "2023-01-01"},
  {"court": "os_kardzhali", "court_id": 51, "case_years": [2021, 2020, 2019], "doc_types": ["1", "2"], "before": "2022-01-01"},
  {"court": "os_yambol", "court_id": 68, "case_years": [2021, 2020, 2019], "doc_types": ["1", "2"], "before": "2021-07-01"},
- {"court": "adms_yambol", "court_id": 28, "case_years": [2021, 2020, 2019], "doc_types": ["1", "2"], "before": "2021-07-01"},
- {"court": "rs_plovdiv", "court_id": 143, "case_years": [2021, 2020, 2019], "doc_types": ["1"], "before": "2022-01-01"}
+ {"court": "adms_yambol", "court_id": 28, "case_years": [2021, 2020, 2019], "doc_types": ["1", "2"], "before": "2021-07-01"}
 ]
