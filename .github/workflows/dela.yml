@@ -1,6 +1,8 @@
-name: dela.bg VAS
+name: dela.bg gaps 2021-22
 
 on:
+  schedule:
+    - cron: "57 2,8,14,20 * * *"
   workflow_dispatch:
     inputs:
       minutes:
@@ -11,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dela-vas
+  group: dela-gaps
   cancel-in-progress: false
 
 jobs:
